@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %} my title{% endblock %} </title>
+    {% block style %}{% endblock %}
+
+</head>
+<body>
+<div style="text-align: right ; padding: 10px">
+    {% if request.session.profile_id %}
+        hello
+        {{ request.session.profile_username }}
+        <a href="{% url 'profile_logout' %}">logout</a>
+    {% else %}
+        <a href="{% url 'profile_login' %}">login/</a>
+        <a href="{% url 'user_form' %}">sign in</a>
+    {% endif %}
+</div>
+
+{% block content %}{% endblock %}
+</body>
+</html>

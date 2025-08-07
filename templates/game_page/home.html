@@ -1,0 +1,95 @@
+{% extends 'game_page/base.html' %}
+{% block title %}download game {% endblock %}
+{% block style %}
+    <meta charset="UTF-8">
+    <title>login</title>
+    <style>
+        /* Styling the Body element */
+body {
+    background-color: #05c46b;
+    font-family: Verdana;
+    text-align: center;
+}
+
+/* Styling the Form */
+form {
+    background-color: #fff;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    box-shadow: 2px 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Styling .form-control */
+.form-control {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+/* Styling .form-control label */
+.form-control label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Styling .form-control input, select, textarea */
+.form-control input,
+.form-control select,
+.form-control textarea {
+    border: 1px solid #777;
+    border-radius: 2px;
+    font-family: inherit;
+    padding: 10px;
+    display: block;
+    width: 95%;
+}
+
+/* Styling Radio button and Checkbox */
+.form-control input[type="radio"],
+.form-control input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+}
+
+/* Styling Button */
+button {
+    background-color: #05c46b;
+    border: 1px solid #777;
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 21px;
+    display: block;
+    width: 100%;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+    </style>
+{% endblock %}
+{% block content %}
+    <h1>به سایت دانلود بازی خوش آمدید</h1>
+    <form method="get" action="{% url 'search' %}">
+        <input type="text" name="q" placeholder="نام بازی را وارد کنید">
+        <button type="submit">جستجو</button>
+    </form>
+    <h2>دسته بندی ها</h2>
+    <ul>
+        {% for category in categories %}
+            <li>
+                <a href="{% url 'category_games' slug=category.slug %}">
+                    {{ category.name }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+    <P> تعداد بازی ها : {{ games.count }}</P>
+    <h2>لیست بازی‌ها</h2>
+    <ul>
+        {% for game in games %}
+            <li>
+                <a href="{% url 'game_detail' slug=game.slug %}">{{ game.title }} </a>
+            </li>
+        {% empty %}
+            <li>هیچ بازی‌ای هنوز اضافه نشده.</li>
+        {% endfor %}
+    </ul>
+<{% endblock %}

@@ -1,0 +1,13 @@
+<h2>نتایج برای "{{ query }}"</h2>
+
+{% if results %}
+    <ul>
+        {% for game in results %}
+            <li>
+                <a href="{% url 'game_detail' slug=game.slug%}">{{ game.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>هیچ بازی‌ای پیدا نشد.</p>
+{% endif %}

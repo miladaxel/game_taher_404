@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>games list</title>
+</head>
+<body>
+    <P> تعداد بازی ها : {{ games.count }}</P>
+    <form method="get">
+        {{ filter.form.as_p }}
+        <button type="submit">filter</button>
+        <ul>
+            {% for game in filter.qs %}
+                {{ game.title }}
+            {% empty %}
+                <li>there is no game</li>
+            {% endfor %}
+        </ul>
+    </form>
+    <h2>لیست بازی‌ها</h2>
+    <ul>
+        {% for game in games %}
+            <li>
+                <a href="{% url 'game_detail' slug=game.slug %}">{{ game.title }} </a>
+            </li>
+        {% empty %}
+            <li>هیچ بازی‌ای هنوز اضافه نشده.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

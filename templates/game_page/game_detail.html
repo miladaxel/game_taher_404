@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="fa" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title> {{ game.title }} </title>
+</head>
+<h1>{{ game.title }}</h1>
+<h3> release date : {{ game.release_date }}</h3>
+<h3> score : {{ game.score }}</h3>
+<h3> language : {{ game.language }}</h3>
+<h3> size : {{ game.size }}</h3>
+<h3> review : {{ game.review }}</h3>
+<h3> score : {{ game.score }}</h3>
+<h3>categories :
+    {% for category in game.categories.all %}
+         <a href="{% url 'category_games' slug=category.slug %}">{{ category.name }}</a>
+    {% if not forloop.last%} | {% endif %}
+    {% empty %}
+        there is no category
+    {% endfor %}
+</h3>
+
+<p>{{ game.description }}</p>
+
+{% if request.session.profile_id %}
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="content" rows="4" cols="50" placeholder="write your comment ..."></textarea>
+        <label>your score</label>
+        <select name="user_score">
+                <option value="">__choose score</option>
+                {% for i in "12345" %}
+                    <option value="{{ i }}">{{ i }} star </option>
+                {% endfor %}
+        </select><br>
+
+        <button type="submit">send</button>
+    </form>
+    {% else %}
+    <p>you should log in to write comment</p>
+    <a href="{% url 'profile_login' %}"> login </a>
+{% endif %}
+
+
+<h2>کامنت‌ها</h2>
+{% for comment in comments %}
+    <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+        <strong>{{ comment.user }}</strong>: {{ comment.content }}
+        <br><small>تاریخ: {{ comment.created_at }}</small>
+
+        <!-- نمایش ریپلای‌ها -->
+        {% for reply in comment.replies.all %}
+            <div style="margin-right: 20px; border-right: 2px solid #999; padding-right: 10px; margin-top:10px;">
+                ↪ <strong>{{ reply.user }}</strong> → <em>{{ reply.receiver }}</em>: {{ reply.content }}
+                <br><small>{{ reply.created_at }}</small>
+            </div>
+        {% endfor %}
+
+        <!-- فرم ریپلای (اگر کاربر لاگین کرده باشد) -->
+        {% if request.session.profile_id %}
+            <form method="post" style="margin-top:10px;">
+                {% csrf_token %}
+                <textarea name="content" rows="2" cols="50" placeholder="ریپلای به {{ comment.user }}"></textarea>
+                <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                <input type="hidden" name="receiver_id" value="{{ comment.user.id }}">
+{#                <button type="submit">ارسال ریپلای</button>#}
+            </form>
+
+        {% endif %}
+    </div>
+{% endfor %}
+
+<p>avg user score : {{ average_score| floatformat:1 }}</p>
+<p> number of score : {{ score_count }} user</p>
+
+{% if not request.session.profile_id %}
+    <p>برای نوشتن کامنت وارد شوید</p>
+    <a href="{% url 'profile_login' %}">ورود</a>
+{% endif %}

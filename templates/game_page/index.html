@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'game_page/css/style.css' %}" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css"
+    />
+
+    <link rel="stylesheet" href="{% static 'game_paeg/css/style.css' %}" type="text/css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="container">
+        <div>
+          <a href="/" class="brand">
+            <img
+              style="width: 50px; height: 50px"
+              src="{% static 'game_page/images/siteIcon/Gaming.png' %}"
+              alt=""
+            />
+          </a>
+        </div>
+
+        <div class="navLinks">
+          <div class="searchBox">
+              <form method="get" action="{% url 'search' %}">
+                 <input type="text" name="q" placeholder="جستجو..." class="searchInput" />
+                  <button class="searchButton" type="submit">
+                    <i class="fas fa-search" style="font-size: 12px"></i>
+                  </button>
+              </form>
+
+          </div>
+          <a href="{% url 'categories' %}" class="navLink">ژانر ها</a>
+          <a href="{% url 'game_list' %}" class="navLink">بیشتر</a>
+        </div>
+      </div>
+    </nav>
+    <div
+      style="
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: 0.2fr 0.6fr 0.2fr;
+        color: #000;
+      "
+    >
+      <div>Ads</div>
+     {% for game in games %}
+    <!-- بنر معرفی بازی ها -->
+      <div class="rounded-3 bg-white p-2">
+        <div style="margin: 1rem 0">
+          <div class="row d-flex flex-column">
+            <!-- تصویر و اطلاعات بالا -->
+            <div class="rounded">
+                  <img
+                    src="{{ game.cover_image }}"
+                    alt="{{ game.title }}"
+                    class="img-fluid rounded-top-3"
+                  />
+              <div
+                class="d-flex align-items-center gap-3 bg-body-secondary p-2 rounded-bottom-3"
+              >
+                <span class="text-muted">
+                  <i class="bi bi-calendar"></i> تاریخ : {{ game.release_date }}
+                </span>
+                <span class="text-muted">
+                  <i class="bi bi-eye"></i> بیننده :  {{ game.review }}
+                </span>
+              </div>
+            </div>
+
+            <!-- توضیحات بازی -->
+            <div class="ps-4 pe-4">
+              <h2 style="font-size: 26px" class="mb-4 mt-4 text-center">
+                دانلود بازی {{ game.title }} برای کامپیوتر
+              </h2>
+              <p class="text-justify">
+               {{ game.short_description }}
+              </p>
+
+              <!-- جزئیات -->
+              <div class="game-details mt-4">
+                <p><i class="bi bi-tag"></i> ژانر :
+                {% for category in game.categories.all %}
+                    <a href="{% url 'category_games' slug=category.slug %}">{{ category.name }}</a>
+                {% if not forloop.last%} | {% endif %}
+                    {% empty %}
+                        there is no category
+                {% endfor %}
+                </p>
+                <p><i class="bi bi-tag"> </i>
+                    امتیاز  : {{ game.score }}
+                </p>
+              </div>
+
+              <!-- دکمه دانلود -->
+              <div class="d-flex column-gap-3">
+                <button class="btn btn-warning me-2">
+                    <i class="bi bi-download"></i><a href="{% url 'game_detail' slug=game.slug %}"> دانلود بازی</a>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+     {% endfor %}
+      </div>
+    </div>
+    <!--تا اینجا ادامه داره-->
+
+    <div class="d-flex flex-column">
+      <!-- Footer main -->
+      <footer class="footer-top mt-5">
+        <div class="container">
+          <div class="row gy-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <h5 class="fw-bold mb-3">درباره ما</h5>
+              <p class="text-light">
+                ما متعهد به ارائه بهترین خدمات به مشتریان خود هستیم.
+              </p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <h5 class="fw-bold mb-3">تماس با ما</h5>
+              <ul class="list-unstyled text-light">
+                <li>آدرس:</li>
+                <li>تلفن:</li>
+                <li>ایمیل:</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Footer bottom -->
+      <div class="footer-bottom">
+        <p class="mb-0">تمامی حقوق محفوظ است</p>
+      </div>
+    </div>
+  </body>
+</html>
