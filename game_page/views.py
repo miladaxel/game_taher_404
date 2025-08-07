@@ -1,24 +1,50 @@
 from django.shortcuts import render, get_object_or_404, redirect
 
+from django.views.generic import ListView
 from .filter import GameFilter
 from .forms import ProfileUserForm, ProfileLoginForm
 from .models import Game, Category, Comments, ProfileUser, GameScore
 
 
-def home_view(request):
-    games = Game.objects.all()
-    categories = Category.objects.all()
-    return render(request, 'game_page/index.html.', {'games': games, 'categories': categories})
+# def home_view(request):
+#     games = Game.objects.all()
+#     categories = Category.objects.all()
+#     return render(request, 'game_page/index.html.', {'games': games, 'categories': categories})
 
-def categories(request):
-    categories = Category.objects.all()
-    return render(request, 'game_page/categories.html', {'categories': categories})
 
-def game_list(request):
-    games = Game.objects.all()
-    game_filter = GameFilter(request.GET, queryset=games)
-    return render(request, 'game_page/game_list.html', {'games': games, 'filter': game_filter})
+class HomeListView(ListView):
+    model = Game
+    context_object_name = 'games'
+    template_name = 'game_page/index.html'
 
+# def categories(request):
+#     categories = Category.objects.all()
+#     return render(request, 'game_page/categories.html', {'categories': categories})
+
+class CategoryView(ListView):
+    model = Category
+    template_name = 'game_page/categories.html'
+    context_object_name = 'categories'
+
+# def game_list(request):
+#     games = Game.objects.all()
+#     game_filter = GameFilter(request.GET, queryset=games)
+#     return render(request, 'game_page/game_list.html', {'games': games, 'filter': game_filter})
+
+
+class GameListView(ListView):
+    model = Game
+    template_name = 'game_page/game_list.html'
+    context_object_name = 'games'
+
+    def get_queryset(self):
+        self.filter = GameFilter(self.request.GET, queryset=super().get_queryset())
+        return self.filter.qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['filter'] = self.filter
+        return context
 
 def search_view(request):
     query = request.GET.get('q')
