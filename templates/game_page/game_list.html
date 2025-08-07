@@ -11,15 +11,17 @@
         <button type="submit">filter</button>
         <ul>
             {% for game in filter.qs %}
-                {{ game.title }}
-            {% empty %}
-                <li>there is no game</li>
+              <li>
+                <a href="{% url 'game_detail' slug=game.slug %}">{{ game.title }} </a>
+            </li>
+        {% empty %}
+            <li>هیچ بازی‌ای هنوز اضافه نشده.</li>
             {% endfor %}
         </ul>
     </form>
     <h2>لیست بازی‌ها</h2>
     <ul>
-        {% for game in games %}
+        {% for game in all_games %}
             <li>
                 <a href="{% url 'game_detail' slug=game.slug %}">{{ game.title }} </a>
             </li>

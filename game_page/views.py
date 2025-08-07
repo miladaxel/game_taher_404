@@ -44,6 +44,7 @@ class GameListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['filter'] = self.filter
+        context['all_games'] = super().get_queryset()
         return context
 
 def search_view(request):
@@ -85,11 +86,25 @@ def game_detail(request, slug):
                   {'game': game, 'category': category, 'comments': comments, 'average_score': game.average_score(), 'score_count': game.score_count()})
 
 
-def category_game(request, slug):
-    category = get_object_or_404(Category, slug=slug)
-    games = category.games.all()
-    return render(request, 'game_page/category_games.html', {'category': category, 'games': games})
+# def category_game(request, slug):
+#     category = get_object_or_404(Category, slug=slug)
+#     games = category.games.all()
+#     return render(request, 'game_page/category_games.html', {'category': category, 'games': games})
 
+
+class CategoryGameView(ListView):
+    model = Game
+    template_name = 'game_page/category_games.html'
+    context_object_name = 'games'
+
+    def get_queryset(self):
+        self.category = get_object_or_404(Category, slug=self.kwargs['slug'])
+        return Game.objects.filter(categories=self.category).distinct()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['category'] =self.category
+        return context
 def user_form_view(request):
     if request.method == 'POST':
         form = ProfileUserForm(request.POST)
