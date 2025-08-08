@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 
-from django.views.generic import ListView
+from django.views.generic import ListView, DetailView
 from .filter import GameFilter
 from .forms import ProfileUserForm, ProfileLoginForm
 from .models import Game, Category, Comments, ProfileUser, GameScore
@@ -84,6 +84,25 @@ def game_detail(request, slug):
            return redirect('game_detail', slug=slug)
     return render(request, 'game_page/game_detail.html',
                   {'game': game, 'category': category, 'comments': comments, 'average_score': game.average_score(), 'score_count': game.score_count()})
+
+
+class GameDetailView(DetailView):
+    model = Game
+    template_name = 'game_page/game_detail.html'
+    context_object_name = 'game'
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
+
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        game = self.get_object()
+        context['category'] =game.categories
+        context['comments'] = Comments.objects.filter(game=game, parent__isnull=True).order_by('-created_at')
+        context['average_score'] = game.average_score()
+        context['score_count'] = game.score_count()
+        return context
+
 
 
 # def category_game(request, slug):

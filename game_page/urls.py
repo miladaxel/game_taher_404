@@ -3,7 +3,7 @@ from game_page import views
 urlpatterns = [
     # path('',home_view, name='home'),
     path('search/', views.search_view, name='search'),
-    path('games/<slug:slug>', views.game_detail, name='game_detail'),
+    path('games/<slug:slug>', views.GameDetailView.as_view(), name='game_detail'),
     path('category/<slug:slug>/', views.CategoryGameView.as_view(),name='category_games'),
     path('user_form/', views.user_form_view,name='user_form'),
     path('login/', views.profile_login_view, name='profile_login'),
