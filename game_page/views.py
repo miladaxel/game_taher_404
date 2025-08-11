@@ -134,7 +134,7 @@ def user_form_view(request):
             print(form.errors)
     else:
         form = ProfileUserForm()
-    return render(request,'game_page/user_form.html',{'form': form})
+    return render(request,'game_page/signin.html',{'form': form})
 
 def profile_login_view(request):
     if request.method == 'POST':

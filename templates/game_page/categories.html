@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>categories</title>
-</head>
-<body>
+{% extends 'game_page/base.html' %}
+{% block title %} categories {% endblock %}
+{% block content %}
     <h2>دسته بندی ها</h2>
     <ul>
         {% for category in categories %}
@@ -15,5 +11,4 @@
             </li>
         {% endfor %}
     </ul>
-</body>
-</html>
+{% endblock %}

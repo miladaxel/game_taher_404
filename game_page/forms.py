@@ -13,7 +13,12 @@ class ProfileUserForm(forms.ModelForm):
         model = ProfileUser
         fields = ['username', 'first_name', 'last_name', 'email', 'age', 'password', ]
         widgets = {
-            'password': forms.PasswordInput()
+            'first_name' : forms.TextInput(attrs={'class': "form-control"}),
+            'username': forms.TextInput(attrs={'class': "form-control"}),
+            'last_name': forms.TextInput(attrs={'class': "form-control"}),
+            'email': forms.TextInput(attrs={'class': "form-control"}),
+            'age': forms.TextInput(attrs={'class': "form-control"}),
+            'password': forms.PasswordInput(attrs={'class': "form-control"})
         }
 
 
