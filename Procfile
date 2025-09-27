@@ -1,0 +1,1 @@
+web: gunicorn game_taher_project404.wsgi:application
