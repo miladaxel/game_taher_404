@@ -82,7 +82,7 @@ def game_detail(request, slug):
            if 1 <= score <= 5:
                GameScore.objects.update_or_create(user=user, game=game, defaults={'score': score})
            return redirect('game_detail', slug=slug)
-    return render(request, 'game_page/game.html',
+    return render(request, 'game_page/game_detail.html',
                   {'game': game, 'category': category, 'comments': comments, 'average_score': game.average_score(), 'score_count': game.score_count()})
 
 
@@ -151,7 +151,7 @@ def profile_login_view(request):
                 form.add_error(None, 'username or password are wrong')
     else:
         form = ProfileLoginForm()
-    return render(request, 'game_page/login_1.html', {'form': form})
+    return render(request, 'game_page/login.html', {'form': form})
 
 
 def profile_logout_view(request):

@@ -1,7 +1,10 @@
-{% extends 'game_page/base.html' %}
-{% block title %}{{ game.title }}{% endblock %}
+<!DOCTYPE html>
 
-{% block content %}
+<html lang="fa" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title> {{ game.title }} </title>
+</head>
 <h1>{{ game.title }}</h1>
 <h3> release date : {{ game.release_date }}</h3>
 <h3> score : {{ game.score }}</h3>
@@ -75,4 +78,3 @@
     <p>برای نوشتن کامنت وارد شوید</p>
     <a href="{% url 'profile_login' %}">ورود</a>
 {% endif %}
-{% endblock %}
